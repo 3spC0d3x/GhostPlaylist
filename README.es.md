@@ -25,6 +25,11 @@ Funciona en local, sin cuentas y gratis. Sin dependencias: solo Python 3.10+.
   <sub><code>CAPTURA CON ARTISTAS Y CANCIONES INVENTADOS (datos de prueba)</code></sub>
 </p>
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Demo animada" width="820"><br>
+  <sub><code>DEMO · DATOS INVENTADOS</code></sub>
+</p>
+
 ## Cómo elige las canciones
 
 Spotify ya no deja a las apps nuevas usar sus recomendaciones (desde noviembre de 2024),

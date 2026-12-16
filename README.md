@@ -24,6 +24,11 @@ It runs locally, with no accounts and for free. No dependencies: just Python 3.1
   <sub><code>SCREENSHOT WITH MADE-UP ARTISTS AND SONGS (test data)</code></sub>
 </p>
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Animated demo" width="820"><br>
+  <sub><code>DEMO · MADE-UP DATA</code></sub>
+</p>
+
 > The interface and the order text are in Spanish.
 
 ## How it picks the songs

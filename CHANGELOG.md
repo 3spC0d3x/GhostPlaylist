@@ -7,6 +7,7 @@ Todos los cambios importantes de GHOST//PLAYLIST. Formato basado en [Keep a Chan
 ### Añadido
 - README en inglés (la versión en español pasa a `README.es.md`).
 - Análisis de seguridad con CodeQL y avisos de Dependabot para las dependencias.
+- GIF de demostración en el README (`assets/demo.gif`, con datos de prueba).
 
 ## [1.0.1] - 2026-12-16
 
