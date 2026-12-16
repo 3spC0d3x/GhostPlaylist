@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="gp-token" content="__TOKEN__">
+<title>GHOST//PLAYLIST</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scan" aria-hidden="true"></div>
+<header class="top">
+  <div class="brand"><span class="b1">GHOST</span><span class="b2">//</span><span class="b3">PLAYLIST</span></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="crear" class="on">CREAR</button>
+    <button role="tab" data-tab="historial">HISTORIAL</button>
+    <button role="tab" data-tab="ajustes">AJUSTES</button>
+  </nav>
+  <div class="status"><span id="st-lastfm" class="pill">LAST.FM: --</span><span class="pill ok">DEEZER: OK</span></div>
+</header>
+
+<main>
+<section id="tab-crear" class="tab on">
+  <div class="grid">
+    <form id="f" class="panel" autocomplete="off">
+      <h2>// ENCARGO</h2>
+      <div class="row2">
+        <label>Cliente<input name="client" placeholder="Bar Paco"></label>
+        <label>Título (opcional)<input name="title" placeholder="automático"></label>
+      </div>
+      <label>¿Para qué es? Cuéntalo como te lo pidieron
+        <textarea name="brief" rows="3" placeholder="Altavoz para un bar de tapas, por la tarde, ambiente tranquilo, canciones conocidas, 2 horas"></textarea>
+      </label>
+      <div id="chips" class="chips" aria-live="polite"></div>
+
+      <h3>SEMILLAS <small>canciones de ejemplo (1 a 10). Escribe y elige, o pega un enlace de Spotify/Deezer.</small></h3>
+      <div id="seeds"></div>
+      <button type="button" id="add-seed" class="ghost small">+ otra semilla</button>
+
+      <h3>CANTIDAD</h3>
+      <div class="row2">
+        <label>Medir por
+          <select name="mode"><option value="count">número de canciones</option><option value="minutes">duración (minutos)</option></select>
+        </label>
+        <label><span id="qty-label">Canciones</span><input name="qty" type="number" min="5" max="600" value="30"></label>
+      </div>
+
+      <details class="adv">
+        <summary>AJUSTES FINOS <small>(si lo dejas en automático, se deduce del texto)</small></summary>
+        <div class="row2">
+          <label>Perfil<select name="profile" id="profile"><option value="auto">Automático (según el texto)</option></select></label>
+          <label>Flujo de energía
+            <select name="flow"><option value="">Automático</option><option value="plana">Plana (fondo constante)</option><option value="ola">Ola (sube y baja)</option><option value="subida">Subida (de menos a más)</option><option value="bajada">Bajada (de más a menos)</option></select>
+          </label>
+        </div>
+        <div class="row3">
+          <label>Letras explícitas<select name="explicit"><option value="">Automático</option><option value="no">No</option><option value="si">Sí</option></select></label>
+          <label>Máx. por artista<input name="max_per_artist" type="number" min="1" max="10" placeholder="auto"></label>
+          <label>Popularidad <output id="pop-out">auto</output>
+            <input name="popularity" type="range" min="0" max="100" step="5" value="50" disabled>
+            <span class="tiny"><input type="checkbox" id="pop-auto" checked> auto · 0 = descubrir, 100 = solo éxitos</span>
+          </label>
+        </div>
+        <label>Excluir artistas (separados por coma)<input name="exclude" placeholder="Bad Bunny, Melendi"></label>
+        <label class="check"><input type="checkbox" name="include_seeds" checked> Incluir las semillas en la playlist</label>
+      </details>
+
+      <div class="actions">
+        <button type="submit" id="go" class="primary">GENERAR PLAYLIST</button>
+      </div>
+    </form>
+
+    <div class="col">
+      <div id="term" class="panel term hidden" aria-live="polite"><h2>// PROCESO</h2><pre id="log"></pre></div>
+      <div id="empty" class="panel empty">
+        <h2>// RESULTADO</h2>
+        <p>Pon de 1 a 5 canciones de ejemplo, di para qué es y cuántas quieres.</p>
+        <p class="mut">La app busca canciones parecidas (como las "recomendadas" de Spotify), las ajusta al uso (tempo, popularidad, época, sin explícitas) y las ordena para que fluyan.</p>
+      </div>
+      <div id="result" class="panel hidden">
+        <div class="res-head">
+          <div><h2 id="r-title"></h2><div id="r-sub" class="mut"></div></div>
+          <div class="res-btns">
+            <button id="regen" class="ghost small" title="Misma petición, otra mezcla">↻ OTRA VERSIÓN</button>
+            <button id="copy" class="ghost small">COPIAR LISTA</button>
+          </div>
+        </div>
+        <div id="r-warn" class="warn hidden"></div>
+        <ol id="list" class="list"></ol>
+        <div class="export">
+          <span class="lbl">EXPORTAR:</span>
+          <label class="check"><input type="checkbox" value="txt" checked> TXT</label>
+          <label class="check"><input type="checkbox" value="csv" checked> CSV (Excel)</label>
+          <label class="check"><input type="checkbox" value="m3u8" checked> M3U</label>
+          <label class="check"><input type="checkbox" value="html" checked> Ficha HTML cliente</label>
+          <label class="check"><input type="checkbox" value="json" checked> JSON</label>
+          <button id="export" class="primary small">GUARDAR</button>
+          <button id="open-folder" class="ghost small hidden">ABRIR CARPETA</button>
+        </div>
+        <p class="mut tiny">Para pasarla a Spotify: copia la lista (o el TXT) y pégala en un importador gratuito como TuneMyMusic o Soundiiz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-historial" class="tab">
+  <div class="panel"><h2>// HISTORIAL</h2><ul id="hist" class="hist"></ul></div>
+</section>
+
+<section id="tab-ajustes" class="tab">
+  <div class="panel narrow">
+    <h2>// AJUSTES</h2>
+    <h3>LAST.FM (opcional, gratis)</h3>
+    <p class="mut">Con una clave de Last.fm las recomendaciones mejoran: añade "canciones que escucha la misma gente", parecido a lo que hace Spotify. Sin clave la app funciona igual con Deezer.</p>
+    <ol class="mut steps">
+      <li>Entra en <a href="https://www.last.fm/api/account/create" target="_blank" rel="noopener">last.fm/api/account/create</a> (cuenta gratis).</li>
+      <li>Rellena nombre de la app (por ejemplo GhostPlaylist). Lo demás puede ir vacío.</li>
+      <li>Copia la "API key" (no el secret) y pégala aquí.</li>
+    </ol>
+    <label>API key<input id="lf-key" placeholder="32 letras y números" spellcheck="false"></label>
+    <button id="lf-save" class="primary small">GUARDAR Y PROBAR</button>
+    <span id="lf-msg" class="mut"></span>
+  </div>
+</section>
+</main>
+<audio id="player" preload="none"></audio>
+<script src="app.js"></script>
+</body>
+</html>

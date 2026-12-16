@@ -1,0 +1,10 @@
+# Datos locales (no se suben)
+config.local.json
+datos/
+playlists/
+__pycache__/
+*.pyc
+.venv/
+*.log
+Thumbs.db
+desktop.ini

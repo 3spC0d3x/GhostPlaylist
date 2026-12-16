@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ["3.10", "3.13"]
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Compilar todo el código
+        run: python -m compileall -q ghostplaylist playlist.py tests
+      - name: Pruebas (Deezer falso, sin Internet)
+        run: python -m unittest discover -s tests -t . -v
+      - name: La línea de comandos arranca
+        run: |
+          python playlist.py perfiles
+          python playlist.py entender "boda en la playa, años 80, 3 horas"
