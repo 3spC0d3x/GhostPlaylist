@@ -1,57 +1,60 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="GHOST//PLAYLIST — generador de playlists por encargo by 3spC0d3x" width="100%">
+  <img src="assets/banner.svg" alt="GHOST//PLAYLIST — made-to-order playlist generator by 3spC0d3x" width="100%">
 </p>
 
 <p align="center">
-  <img alt="autor" src="https://img.shields.io/badge/BY-3spC0d3x-f5e642?style=for-the-badge&labelColor=0a0c12">
-  <img alt="versión" src="https://img.shields.io/badge/v1.0.1-GHOST%2F%2FIDE-ff405c?style=for-the-badge&labelColor=0a0c12">
+  <img alt="author" src="https://img.shields.io/badge/BY-3spC0d3x-f5e642?style=for-the-badge&labelColor=0a0c12">
+  <img alt="version" src="https://img.shields.io/badge/v1.0.1-GHOST%2F%2FIDE-ff405c?style=for-the-badge&labelColor=0a0c12">
   <img alt="python" src="https://img.shields.io/badge/PYTHON-3.10%2B%20%C2%B7%20STDLIB-55f6ff?style=for-the-badge&labelColor=0a0c12">
   <a href="https://github.com/3spC0d3x/GhostPlaylist/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/GhostPlaylist/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=0a0c12"></a>
-  <img alt="licencia" src="https://img.shields.io/badge/LICENCIA-ALL%20RIGHTS%20RESERVED-ff405c?style=for-the-badge&labelColor=0a0c12">
+  <a href="https://github.com/3spC0d3x/GhostPlaylist/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/GhostPlaylist/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=0a0c12"></a>
+  <img alt="license" src="https://img.shields.io/badge/LICENSE-ALL%20RIGHTS%20RESERVED-ff405c?style=for-the-badge&labelColor=0a0c12">
 </p>
 
-Generador de playlists para encargos: pones **de 1 a 5 canciones de ejemplo**, dices
-**para qué es** ("altavoz de un bar de tapas, tranquilo por la tarde") y **cuántas
-canciones o minutos** quieres, y la app arma una lista de canciones relacionadas,
-ajustada a ese uso y ordenada para que fluya.
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
 
-Funciona en local, sin cuentas y gratis. Sin dependencias: solo Python 3.10+.
+Playlist generator for client orders: you give it **1 to 5 example songs**, say **what it's for**
+("speaker in a tapas bar, calm in the afternoon") and **how many songs or minutes** you want, and the
+app builds a list of related songs, tuned to that use and ordered so it flows.
+
+It runs locally, with no accounts and for free. No dependencies: just Python 3.10+.
 
 <p align="center">
-  <img src="assets/captura.png" alt="GHOST//PLAYLIST generando una lista para una cafetería" width="900"><br>
-  <sub><code>CAPTURA CON ARTISTAS Y CANCIONES INVENTADOS (datos de prueba)</code></sub>
+  <img src="assets/captura.png" alt="GHOST//PLAYLIST generating a list for a café" width="900"><br>
+  <sub><code>SCREENSHOT WITH MADE-UP ARTISTS AND SONGS (test data)</code></sub>
 </p>
 
-## Cómo elige las canciones
+> The interface and the order text are in Spanish.
 
-Spotify ya no deja a las apps nuevas usar sus recomendaciones (desde noviembre de 2024),
-así que la app hace lo mismo con fuentes abiertas:
+## How it picks the songs
 
-1. **Busca tus semillas** en Deezer (texto `Artista - Canción`, o enlace de Spotify o Deezer).
-2. **Junta candidatas** de varias fuentes por cada semilla:
-   la *radio del artista* de Deezer (mezcla de artistas parecidos), los éxitos de
-   *artistas relacionados*, otras del mismo artista y, si pones una clave gratuita,
-   *canciones similares de Last.fm* (lo que escucha la misma gente, lo más parecido al
-   "recomendado" de Spotify).
-3. **Puntúa**: más puntos si varias semillas distintas apuntan a la misma canción o artista.
-4. **Ajusta al uso** con el perfil: tempo (BPM), popularidad, época y letras explícitas.
-5. **Elige con variedad** (máximo de canciones por artista) y **ordena** según el flujo:
-   plana (fondo), ola (sube y baja), subida (gimnasio, fiesta) o bajada. Nunca dos
-   seguidas del mismo artista.
+Spotify no longer lets new apps use its recommendations (since November 2024),
+so the app does the same with open sources:
 
-Perfiles incluidos: general, bar, restaurante, cafetería, tienda, peluquería, gimnasio,
-fiesta, boda, cumpleaños, relax/spa, trabajo, terraza, coche. El texto del encargo
-los ajusta: *tranquilo*, *animado*, *sin tacos*, *conocidas*, *descubrir*, *años 80*,
-*actuales*, *2 horas*, *40 canciones*, *que vaya subiendo*...
+1. **Finds your seeds** on Deezer (text `Artist - Song`, or a Spotify or Deezer link).
+2. **Gathers candidates** from several sources for each seed:
+   Deezer's *artist radio* (a mix of similar artists), the hits of *related artists*,
+   other songs by the same artist and, if you add a free key, *similar tracks from Last.fm*
+   (what the same people listen to, the closest thing to Spotify's "recommended").
+3. **Scores** them: more points when several different seeds point to the same song or artist.
+4. **Fits the use** with a profile: tempo (BPM), popularity, era and explicit lyrics.
+5. **Picks with variety** (max songs per artist) and **orders** by flow:
+   flat (background), wave (up and down), rising (gym, party) or falling. Never two
+   in a row by the same artist.
 
-## Cómo se usa
+Built-in profiles: general, bar, restaurant, café, shop, hair salon, gym, party, wedding,
+birthday, relax/spa, work, terrace, car. The order text tunes them (in Spanish): *tranquilo* (calm),
+*animado* (lively), *sin tacos* (no swearing), *conocidas* (well-known), *descubrir* (discover),
+*años 80* (80s), *actuales* (current), *2 horas*, *40 canciones*, *que vaya subiendo* (build up)...
 
-**App:** doble clic en `PLAYLIST.cmd` (abre el navegador en `127.0.0.1:8660`).
-Puedes escuchar 30 s de cada canción, cambiar una por otra parecida, quitar,
-reordenar, sacar otra versión, copiar la lista y guardarla en TXT, CSV (Excel),
-M3U, JSON y una **ficha HTML** para mandar al cliente.
+## How to use it
 
-**Línea de comandos:**
+**App:** double-click `PLAYLIST.cmd` (opens the browser at `127.0.0.1:8660`).
+You can play 30 s of each song, swap one for a similar one, remove, reorder, generate
+another version, copy the list and save it as TXT, CSV (Excel), M3U, JSON and an
+**HTML sheet** to send to the client.
+
+**Command line:**
 
 ```bat
 python playlist.py crear -s "Queen - Don't Stop Me Now" -s "ABBA - Dancing Queen" ^
@@ -61,32 +64,32 @@ python playlist.py entender "boda en la playa, años 80, 3 horas"
 python playlist.py perfiles
 ```
 
-Las playlists se guardan en `playlists/` y el historial en `datos/historial/`.
+Playlists are saved in `playlists/` and the history in `datos/historial/`.
 
-### Pasarla a Spotify
+### Moving it to Spotify
 
-Copia la lista (botón **COPIAR LISTA** o el `.txt`) y pégala en un importador gratuito
-como TuneMyMusic o Soundiiz. La exportación directa a Spotify necesita una app de
-desarrollador de Spotify propia; queda como mejora futura.
+Copy the list (**COPIAR LISTA** button or the `.txt`) and paste it into a free importer
+such as TuneMyMusic or Soundiiz. Direct export to Spotify needs your own Spotify developer
+app; it's left as a future improvement.
 
-### Last.fm (opcional)
+### Last.fm (optional)
 
-Crea una clave gratis en <https://www.last.fm/api/account/create> y pégala en
-**AJUSTES** (o `python playlist.py lastfm TU_CLAVE`). Se guarda en `config.local.json`,
-que no se sube a GitHub.
+Create a free key at <https://www.last.fm/api/account/create> and paste it in
+**AJUSTES** (settings) (or `python playlist.py lastfm YOUR_KEY`). It is saved in `config.local.json`,
+which is never pushed to GitHub.
 
-## Pruebas
+## Tests
 
-`PRUEBAS.cmd` o `python -m unittest discover -s tests -t .` (usa un Deezer falso, no necesita internet).
-Se ejecutan solas en **GitHub Actions** (Windows y Linux, Python 3.10 y 3.13) con cada cambio; la insignia
-**TESTS** de arriba muestra el resultado. Historial de versiones en [CHANGELOG.md](CHANGELOG.md).
+`PRUEBAS.cmd` or `python -m unittest discover -s tests -t .` (uses a fake Deezer, no Internet needed).
+They run automatically on **GitHub Actions** (Windows and Linux, Python 3.10 and 3.13) on every change; the
+**TESTS** badge above shows the result. **CodeQL** scans the code. Version history in [CHANGELOG.md](CHANGELOG.md).
 
-## Datos de terceros
+## Third-party data
 
-Metadatos, carátulas y avances de 30 s: [Deezer API](https://developers.deezer.com/).
-Similitud opcional: [Last.fm API](https://www.last.fm/api). La app respeta su límite
-de peticiones y guarda caché local para no repetir consultas.
+Metadata, covers and 30 s previews: [Deezer API](https://developers.deezer.com/).
+Optional similarity: [Last.fm API](https://www.last.fm/api). The app respects their rate
+limits and keeps a local cache to avoid repeating requests.
 
-## Licencia
+## License
 
-Todos los derechos reservados. Ver [LICENSE](LICENSE).
+All rights reserved. See [LICENSE](LICENSE).

@@ -2,6 +2,12 @@
 
 Todos los cambios importantes de GHOST//PLAYLIST. Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versiones según [SemVer](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Añadido
+- README en inglés (la versión en español pasa a `README.es.md`).
+- Análisis de seguridad con CodeQL y avisos de Dependabot para las dependencias.
+
 ## [1.0.1] - 2026-12-16
 
 ### Añadido
@@ -24,5 +30,6 @@ Todos los cambios importantes de GHOST//PLAYLIST. Formato basado en [Keep a Chan
 - Exportación a TXT, CSV, M3U8, JSON y ficha HTML para el cliente; historial.
 - Caché local y límite de peticiones a Deezer.
 
+[Sin publicar]: https://github.com/3spC0d3x/GhostPlaylist/compare/v1.0.1...HEAD
 [1.0.1]: https://github.com/3spC0d3x/GhostPlaylist/releases/tag/v1.0.1
 [1.0.0]: https://github.com/3spC0d3x/GhostPlaylist/releases/tag/v1.0.0
