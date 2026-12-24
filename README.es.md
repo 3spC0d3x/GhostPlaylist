@@ -1,14 +1,17 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="GHOST//PLAYLIST — generador de playlists por encargo by 3spC0d3x" width="100%">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/banner-movil.es.svg">
+    <img src="assets/banner.es.svg" alt="PLAYLIST — generador de playlists por encargo, by 3spC0d3x" width="100%">
+  </picture>
 </p>
 
 <p align="center">
-  <img alt="autor" src="https://img.shields.io/badge/BY-3spC0d3x-f5e642?style=for-the-badge&labelColor=0a0c12">
-  <img alt="versión" src="https://img.shields.io/badge/v1.0.1-GHOST%2F%2FIDE-ff405c?style=for-the-badge&labelColor=0a0c12">
-  <img alt="python" src="https://img.shields.io/badge/PYTHON-3.10%2B%20%C2%B7%20STDLIB-55f6ff?style=for-the-badge&labelColor=0a0c12">
-  <a href="https://github.com/3spC0d3x/GhostPlaylist/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/GhostPlaylist/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=0a0c12"></a>
-  <a href="https://github.com/3spC0d3x/GhostPlaylist/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/GhostPlaylist/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=0a0c12"></a>
-  <img alt="licencia" src="https://img.shields.io/badge/LICENCIA-ALL%20RIGHTS%20RESERVED-ff405c?style=for-the-badge&labelColor=0a0c12">
+  <img alt="autor" src="https://img.shields.io/badge/BY-3spC0d3x-ffffff?style=for-the-badge&labelColor=000000">
+  <img alt="versión" src="https://img.shields.io/badge/VERSION-1.0.1-2b2b2b?style=for-the-badge&labelColor=000000">
+  <img alt="python" src="https://img.shields.io/badge/PYTHON-3.10%2B%20%C2%B7%20STDLIB-2b2b2b?style=for-the-badge&labelColor=000000">
+  <a href="https://github.com/3spC0d3x/GhostPlaylist/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/GhostPlaylist/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=000000&color=2b2b2b"></a>
+  <a href="https://github.com/3spC0d3x/GhostPlaylist/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/GhostPlaylist/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=000000&color=2b2b2b"></a>
+  <img alt="licencia" src="https://img.shields.io/badge/LICENCIA-ALL%20RIGHTS%20RESERVED-2b2b2b?style=for-the-badge&labelColor=000000">
 </p>
 
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
